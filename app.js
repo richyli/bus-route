@@ -133,10 +133,12 @@ function drawSpider(k){
   // 每條線最後一站＝終點
   cols.forEach(function(c,ci){ var lastName = norm(c.seq[c.seq.length-1].n); for (var q=rows.length-1;q>=0;q--){ if (norm(rows[q].n)===lastName && rows[q].cols.indexOf(ci)>-1){ (rows[q].ends=rows[q].ends||[]).push(ci); break; } } });
   var lastShared = -1; rows.forEach(function(r,q){ if (r.cols.length>1) lastShared = q; });
-  var denseEnd = Math.min(Math.max(lastShared, 5), 12);
+  var denseEnd = lastShared;   // 最後一個共站之後立刻分岔
   var dense = rows.filter(function(r,q){ return q<=denseEnd; });
-  var far = rows.filter(function(r,q){ return q>denseEnd && (r.main || r.ends); });
-  if (far.length>6){ var ends = far.filter(function(r){return r.ends;}), mids = far.filter(function(r){return !r.ends;}).slice(0,Math.max(0,6-ends.length)); far = far.filter(function(r){ return r.ends || mids.indexOf(r)>-1; }); }
+  // 分岔之後：每條線先列接下來 3 站（密集），再往後只列主要站與終點
+  var cnt = cols.map(function(){ return 0; }), far = [];
+  rows.forEach(function(r,q){ if (q<=denseEnd) return; var near = false; r.cols.forEach(function(ci){ cnt[ci]++; if (cnt[ci]<=3) near = true; }); if (near || r.main || r.ends){ r.near = near; far.push(r); } });
+  if (far.length>10){ var fixed = far.filter(function(r){ return r.near || r.ends; }); var extra = far.filter(function(r){ return !(r.near || r.ends); }).slice(0, Math.max(0, 10-fixed.length)); far = far.filter(function(r){ return r.near || r.ends || extra.indexOf(r)>-1; }); }
   var tight = dense;
   var gapT = 30, gapW = 130, rh = 46, cx0 = 300, center = cx0 + gapT*(nC-1)/2;
   var xt = cols.map(function(c,i){ return cx0 + gapT*i; }), xw = cols.map(function(c,i){ return center + (i-(nC-1)/2)*gapW; });
@@ -168,7 +170,7 @@ function drawSpider(k){
   svg += '</g></svg>';
   var sub = k.slice(norm(k).length);
   var ctl = '<div style="margin:6px 0 10px;font-size:13px;color:#5b6b6e">選擇方向：'+[["back","方向一：圖上往前（由圖上後面的站開來）"],["fwd","方向二：圖上往後（由圖上前面的站開來）"]].map(function(o){ return '<label style="margin-right:12px"><input type="radio" name="spside" value="'+o[0]+'"'+(spSide===o[0]?" checked":"")+'> '+o[1]+'</label>'; }).join("")+'</div>';
-  $("#spider").innerHTML = '<div class="sp"><h3>'+esc(norm(k))+(sub?' <small style="color:#5b6b6e;font-weight:400">'+esc(sub)+'</small>':'')+'</h3><div class="hint">'+(cols.length?'下方深色方塊是這個站；每條線是一條路線在這個方向進站。離本站近的站全部列出，遠處只列主要站（共站、捷運、分段點）與終點；最後一個共站之後，各路線的線會分岔。「圖上往後／往前」是路線圖畫出來的順序，不一定是實際行駛方向；沒有行車時間資料。':'這個站名不在 4 張路線圖裡，或這個方向沒有前一站。')+'</div>'+ctl+'<div class="svgwrap" style="border:0;padding:0">'+svg+'</div></div>';
+  $("#spider").innerHTML = '<div class="sp"><h3>'+esc(norm(k))+(sub?' <small style="color:#5b6b6e;font-weight:400">'+esc(sub)+'</small>':'')+'</h3><div class="hint">'+(cols.length?'下方深色方塊是這個站；每條線是一條路線在這個方向進站。到最後一個共站為止的站全部列出，之後各路線的線立刻分岔；分岔後每條線先列 3 站，再往後只列主要站（共站、捷運、分段點）與終點。「圖上往後／往前」是路線圖畫出來的順序，不一定是實際行駛方向；沒有行車時間資料。':'這個站名不在 4 張路線圖裡，或這個方向沒有前一站。')+'</div>'+ctl+'<div class="svgwrap" style="border:0;padding:0">'+svg+'</div></div>';
   Array.prototype.forEach.call(document.querySelectorAll('#spider input[name=spside]'), function(i){ i.onchange=function(){ spSide=i.value; drawSpider(k); }; });
 }
 window.drawSpider = drawSpider;
