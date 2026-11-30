@@ -103,40 +103,57 @@ function drawMatrix(){
 function showTab(id){ Array.prototype.forEach.call(document.querySelectorAll(".tabs button,.tab"), function(x){ x.classList.remove("on"); }); $('.tabs button[data-tab="'+id+'"]').classList.add("on"); $("#"+id).classList.add("on"); }
 Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){ b.onclick=function(){ showTab(b.dataset.tab); }; });
 
-// ---------- 站牌圖（仿倫敦站牌的「You are here」路線圖：每條路線一欄，上方是起點，下方是後面的站）
+// ---------- 站牌圖（依使用者的示意圖：下方是「這站」，每條來車路線一條直線，往上是這站之前的站；兩條以上路線共站就畫一條橫跨的膠囊）
+var spSide = "back";
 function drawSpider(k){
-  var cols = [], MAXN = 9;
+  var cols = [], MAXR = 9;
   (idx[norm(k)]||[]).filter(function(x){ return x.s.n===k; }).forEach(function(x){
     var r = byId[x.r], n = r.stops.length, s = x.s;
     [["fwd",1],["back",-1]].forEach(function(d){
-      var dir = d[1]; if ((s.t==="L" && dir===1) || (s.t==="R" && dir===-1)) return;   // 單邊站只服務箭頭那個方向
-      var seq = []; for (var j=x.i+dir; j>=0 && j<n; j+=dir) seq.push(r.stops[j]);
-      var origin = dir===1 ? r.stops[0] : r.stops[n-1];
-      if (!seq.length) return;
-      cols.push({r:r.id, color:r.color, stop:s, dir:dir, seq:seq, origin:origin});
+      var dir = d[1]; if ((s.t==="L" && dir===1) || (s.t==="R" && dir===-1)) return;
+      if (spSide==="fwd" && dir!==1) return; if (spSide==="back" && dir!==-1) return;
+      var seq = []; for (var j=x.i-dir; j>=0 && j<n; j-=dir){ var t=r.stops[j]; if ((dir===1 && t.t==="L") || (dir===-1 && t.t==="R")) continue; seq.push(t); }
+      if (seq.length) cols.push({r:r.id, color:r.color, dir:dir, seq:seq.slice(), from:seq[seq.length-1]});
     });
   });
-  var colW = 190, W = Math.max(520, 60 + colW*cols.length), top = 150, rowH = 38, H = top + 60 + rowH*(MAXN+2) + 60;
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:'+Math.min(W,760)+'px;height:auto" role="img" aria-label="'+esc(k)+' 站牌圖">';
-  var ybar = top;
-  svg += '<rect class="you" x="10" y="'+ybar+'" width="'+(W-20)+'" height="34" rx="2"/><text x="24" y="'+(ybar+23)+'" font-size="16" font-weight="700">You are here ▶ '+esc(k)+'</text>';
+  cols.sort(function(a,b){ return (+a.r)-(+b.r) || b.dir-a.dir; });
+  // 合併各欄的站序（越靠近這站越先）
+  var rows = [], rem = cols.map(function(c){ return c.seq.slice(); }), guard = 0;
+  while (rem.some(function(q){return q.length;}) && guard++<400){
+    var heads = {}; rem.forEach(function(q,ci){ if(q.length){ var h=norm(q[0].n); (heads[h]=heads[h]||[]).push(ci); } });
+    var best=null, bs=-1;
+    Object.keys(heads).forEach(function(h){
+      var free = rem.every(function(q,ci){ var p=q.map(function(s){return norm(s.n);}).indexOf(h); return p<0 || p===0; });
+      var sc = (free?100:0) + heads[h].length*10; if (sc>bs){ bs=sc; best=h; } });
+    var cs = heads[best], disp = rem[cs[0]][0];
+    rows.push({n:disp.n, m:disp.m, cols:cs}); cs.forEach(function(ci){ rem[ci].shift(); });
+  }
+  var more = rows.length>MAXR; var shown = rows.slice(0,MAXR).reverse();
+  var gap = 70, LW = 190, RW = 220, W = LW + gap*Math.max(cols.length-1,0) + RW + 40, top = 96, rh = 58, H = top + 40 + rh*shown.length + 110;
+  var x0 = LW + 20, xs = cols.map(function(c,i){ return x0 + gap*i; }), last = xs.length-1;
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:'+Math.min(W,640)+'px;max-width:'+W+'px;height:auto" role="img" aria-label="'+esc(k)+' 站牌圖">';
+  var yBottom = top + 40 + rh*shown.length, yBox = yBottom + 6;
   cols.forEach(function(c,i){
-    var x = 60 + i*colW + 20;
-    svg += '<rect x="'+(x-34)+'" y="14" width="68" height="34" rx="3" fill="#fff" stroke="'+c.color+'" stroke-width="3"/><text x="'+x+'" y="39" font-size="20" font-weight="700" text-anchor="middle" style="fill:'+c.color+'">'+c.r+'</text>';
-    svg += '<text x="'+x+'" y="66" font-size="12" text-anchor="middle" style="fill:#5b6b6e">From</text><text x="'+x+'" y="84" font-size="14" font-weight="700" text-anchor="middle">'+esc(norm(c.origin.n))+'</text>';
-    svg += '<text x="'+x+'" y="98" font-size="11" text-anchor="middle" style="fill:#5b6b6e">'+(c.dir===1?"圖上往後":"圖上往前")+(c.stop.t==="D"?"（雙邊站）":"（單邊站）")+'</text>';
-    svg += '<line x1="'+x+'" y1="104" x2="'+x+'" y2="'+ybar+'" stroke="'+c.color+'" stroke-width="7"/>';
-    var shown = c.seq.slice(0, MAXN), more = c.seq.length > MAXN, y0 = ybar + 34;
-    svg += '<line x1="'+x+'" y1="'+ybar+'" x2="'+x+'" y2="'+(y0+rowH*(shown.length)+(more?26:6))+'" stroke="'+c.color+'" stroke-width="7"/>';
-    shown.forEach(function(s,j){ var y = y0 + rowH*(j+1) - 8, sh = shared(norm(s.n));
-      svg += '<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+c.color+'" stroke-width="3"/>';
-      svg += '<text x="'+(x+14)+'" y="'+(y+4)+'" font-size="14" '+(sh?'font-weight="700"':'')+'>'+esc(norm(s.n))+(s.m?' 〔捷〕':'')+'</text>'; });
-    if (more){ var ye = y0 + rowH*shown.length + 6; svg += '<text x="'+(x+14)+'" y="'+(ye+14)+'" font-size="11" style="fill:#5b6b6e">⋮ 再 '+(c.seq.length-MAXN)+' 站</text>'; }
-    var last = c.seq[c.seq.length-1], ye2 = y0 + rowH*(shown.length+1) + (more?30:8);
-    svg += '<rect x="'+(x-4)+'" y="'+ye2+'" width="'+(colW-34)+'" height="32" rx="3" fill="'+c.color+'"/><text x="'+(x+4)+'" y="'+(ye2+19)+'" font-size="13" style="fill:#fff">終點 '+esc(norm(last.n)).slice(0,10)+'</text>';
+    svg += '<rect x="'+(xs[i]-30)+'" y="10" width="60" height="36" rx="3" fill="#fff" stroke="'+c.color+'" stroke-width="3"/><text x="'+xs[i]+'" y="35" font-size="19" text-anchor="middle" font-weight="700" style="fill:#16292c">'+c.r+'</text>';
+    svg += '<text x="'+xs[i]+'" y="62" font-size="10.5" text-anchor="middle" style="fill:#5b6b6e">'+(c.dir===1?"圖上往後":"圖上往前")+'</text>';
+    svg += '<line x1="'+xs[i]+'" y1="'+(more?70:84)+'" x2="'+xs[i]+'" y2="'+yBox+'" stroke="'+c.color+'" stroke-width="8"/>';
+    if (more) svg += '<text x="'+xs[i]+'" y="86" font-size="14" text-anchor="middle" style="fill:#5b6b6e">⋮</text>';
   });
+  shown.forEach(function(row,ri){
+    var y = top + 40 + rh*ri + 20, a = Math.min.apply(null,row.cols), b = Math.max.apply(null,row.cols), xa = xs[a], xb = xs[b];
+    var wcap = (xb-xa) + (row.cols.length>1?36:26);
+    svg += '<rect x="'+(xa-18)+'" y="'+(y-8)+'" width="'+wcap+'" height="16" rx="8" fill="#fff" stroke="#16292c" stroke-width="2.2"/>';
+    var left = (a===0 && b!==last) || (a===0 && b===last && false);
+    var tx = left ? (xa-26) : (xb + 26 + (row.cols.length>1?8:0)); var anchor = left?"end":"start";
+    svg += '<text x="'+tx+'" y="'+(y+5)+'" font-size="15" text-anchor="'+anchor+'" style="paint-order:stroke;stroke:#fff;stroke-width:4px;fill:#16292c">'+esc(norm(row.n))+(row.m?'  〔捷〕':'')+'</text>';
+  });
+  var bl = xs.length? xs[0]-40 : 20, bw = xs.length? (xs[last]-xs[0])+80 : 200;
+  svg += '<rect x="'+bl+'" y="'+yBox+'" width="'+Math.max(bw,150)+'" height="44" rx="10" fill="#15607F" stroke="#0b2f3f" stroke-width="2"/><text x="'+(bl+Math.max(bw,150)/2)+'" y="'+(yBox+29)+'" font-size="19" text-anchor="middle" style="fill:#fff">'+esc(norm(k))+'</text>';
   svg += '</svg>';
-  $("#spider").innerHTML = '<div class="sp"><h3>'+esc(k)+'</h3><div class="hint">'+(cols.length?'依你提供的路線圖：每一欄是一條路線在這站的一個方向；「圖上往後／往前」是路線圖畫出來的順序，不一定是實際行駛方向；粗體站名＝其他路線也停靠。沒有行車時間資料。':'這個站名不在 4 張路線圖裡。')+'</div><div class="svgwrap" style="border:0;padding:0">'+svg+'</div></div>';
+  var sub = k.slice(norm(k).length);
+  var ctl = '<div style="margin:6px 0 10px;font-size:13px;color:#5b6b6e">選擇方向：'+[["back","方向一：圖上往前（由圖上後面的站開來）"],["fwd","方向二：圖上往後（由圖上前面的站開來）"]].map(function(o){ return '<label style="margin-right:12px"><input type="radio" name="spside" value="'+o[0]+'"'+(spSide===o[0]?" checked":"")+'> '+o[1]+'</label>'; }).join("")+'</div>';
+  $("#spider").innerHTML = '<div class="sp"><h3>'+esc(norm(k))+(sub?' <small style="color:#5b6b6e;font-weight:400">'+esc(sub)+'</small>':'')+'</h3><div class="hint">'+(cols.length?'下方深色方塊是這個站；每條線是一條路線在這個方向進站，往上是這站之前的站，兩條以上路線共站就畫成一條橫跨的膠囊。「圖上往後／往前」是路線圖畫出來的順序，不一定是實際行駛方向。沒有行車時間資料。':'這個站名不在 4 張路線圖裡，或這個方向沒有前一站。')+'</div>'+ctl+'<div class="svgwrap" style="border:0;padding:0">'+svg+'</div></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#spider input[name=spside]'), function(i){ i.onchange=function(){ spSide=i.value; drawSpider(k); }; });
 }
 window.drawSpider = drawSpider;
 drawRoutes(); drawStrip(); drawMatrix();
