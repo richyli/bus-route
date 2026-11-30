@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青年公園周邊公車</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="bar"><h1>青年公園周邊公車</h1><span class="sub">12・20・212・630 路線圖互動版（MVP）</span></div></header>
+<div class="warn">資料來自使用者提供的 4 張路線圖，站序為人工轉錄，<b>尚未逐站核對</b>；請以官方路線圖為準。</div>
+<main>
+ <aside>
+  <h2>路線</h2>
+  <div id="routes"></div>
+  <h2>找站牌</h2>
+  <input id="q" type="search" placeholder="輸入站名，例如：西門、青年公園" autocomplete="off">
+  <div id="qres"></div>
+ </aside>
+ <section>
+  <nav class="tabs"><button data-tab="strip" class="on">路線站序圖</button><button data-tab="matrix">共站與轉乘</button><button data-tab="spider">站牌圖</button></nav>
+  <div id="strip" class="tab on"></div>
+  <div id="matrix" class="tab"></div>
+  <div id="spider" class="tab"><p style="color:var(--sub)">點任何一個站名，再按「看這站的站牌圖」，或在左邊搜尋站名。</p></div>
+ </section>
+ <div id="panel" class="panel"><button id="close" aria-label="關閉">×</button><div id="pbody"></div></div>
+</main>
+<script src="routes.js"></script><script src="app.js"></script>
+</body></html>
