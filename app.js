@@ -54,7 +54,9 @@ function drawStrip(){
   svg += '</svg>';
   var info = '<dl class="info"><dt>路線</dt><dd>'+pill(r.id)+' '+esc(r.from)+' – '+esc(r.to)+'</dd><dt>營運</dt><dd>'+esc(r.op)+'</dd><dt>首末班</dt><dd>'+esc(r.hours)+'</dd><dt>收費</dt><dd>'+esc(r.fare)+'</dd><dt>班距</dt><dd>'+esc(r.headway)+'</dd>'+(r.note?'<dt>備註</dt><dd>'+esc(r.note)+'</dd>':'')+'</dl>';
   var leg = '<div class="legend"><span><i></i>雙邊設站</span><span><i style="border-color:var(--hot)"></i>其他路線也停靠（可轉乘）</span><span>◀▶ 單邊設站</span><span>◆ 分段點／緩衝區</span><span style="color:#1d6fb8">捷 捷運站</span><span>點站名看轉乘</span></div>';
-  $("#strip").innerHTML = info + leg + '<div class="svgwrap">' + svg + '</div>';
+  var topo = ""; if (r.visits){ var seg = function(kind,title,note){ var xs = r.visits.filter(function(v){return v.k===kind;}); return xs.length ? '<div style="margin:6px 0"><b>'+title+'（'+xs.length+' 站）</b> <span style="color:var(--sub);font-size:12px">'+note+'</span><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:13px">'+xs.map(function(v,i){ return '<span style="border:1px solid var(--line);border-radius:6px;padding:1px 6px;'+(v.m?'color:#1d6fb8;':'')+'">'+(i+1)+' '+esc(v.n)+'</span>'; }).join('→')+'</div></div>' : ''; };
+    topo = '<div class="info" style="display:block"><b>行駛順序（'+(r.topology==='loop'?'繞圈路線':'一般路線')+'）</b><div style="font-size:13px;color:var(--sub);margin:2px 0 6px">由 route_topology.py 依箭頭判斷：'+(r.topology==='loop'?'從 '+esc(r.start)+' 沿線到接點「'+esc(r.junction)+'」，進入單向繞圈再接回接點，沿原線回 '+esc(r.start)+'。':'')+(r.topology_ok===false?' ⚠ 自我檢查有問題':'')+'</div>'+seg('out','去程','雙邊站＋去程單邊站')+seg('loop','繞圈','只有單向，繞一圈')+seg('in','回程','雙邊站＋回程單邊站')+'</div>'; }
+  $("#strip").innerHTML = info + topo + leg + '<div class="svgwrap">' + svg + '</div>';
   Array.prototype.forEach.call(document.querySelectorAll("g.stop"), function(g){ g.onclick=function(){ showStop(g.dataset.k); }; });
 }
 
@@ -108,13 +110,25 @@ var spSide = "back";
 function drawSpider(k){
   var cols = [];
   var mainOf = function(s){ return s.m || s.f || shared(norm(s.n)); };
-  (idx[norm(k)]||[]).filter(function(x){ return x.s.n===k; }).forEach(function(x){
-    var r = byId[x.r], n = r.stops.length, s = x.s;
-    [["fwd",1],["back",-1]].forEach(function(d){
-      var dir = d[1]; if ((s.t==="L" && dir===1) || (s.t==="R" && dir===-1)) return;
-      if (spSide==="fwd" && dir!==1) return; if (spSide==="back" && dir!==-1) return;
-      var seq = []; for (var j=x.i-dir; j>=0 && j<n; j-=dir){ var t=r.stops[j]; if ((dir===1 && t.t==="L") || (dir===-1 && t.t==="R")) continue; seq.push(t); }
-      if (seq.length) cols.push({r:r.id, color:r.color, dir:dir, seq:seq.slice()});
+  var pri = function(s){ return shared(norm(s.n)) ? 0 : (s.m ? 1 : (s.f ? 2 : 3)); };
+  R.forEach(function(r){
+    if (r.visits){
+      r.visits.forEach(function(v,p){
+        if (v.n!==k) return; var grp = v.k==="in" ? "fwd" : "back";
+        if (spSide!==grp) return;
+        var seq = []; for (var j=p-1; j>=0; j--) seq.push(r.visits[j]);
+        if (seq.length) cols.push({r:r.id, color:r.color, dir:(grp==="fwd"?1:-1), kind:v.k, seq:seq});
+      });
+      return;
+    }
+    (idx[norm(k)]||[]).filter(function(x){ return x.r===r.id && x.s.n===k; }).forEach(function(x){
+      var n = r.stops.length, s = x.s;
+      [["fwd",1],["back",-1]].forEach(function(d){
+        var dir = d[1]; if ((s.t==="L" && dir===1) || (s.t==="R" && dir===-1)) return;
+        if (spSide==="fwd" && dir!==1) return; if (spSide==="back" && dir!==-1) return;
+        var seq = []; for (var j=x.i-dir; j>=0 && j<n; j-=dir){ var t=r.stops[j]; if ((dir===1 && t.t==="L") || (dir===-1 && t.t==="R")) continue; seq.push(t); }
+        if (seq.length) cols.push({r:r.id, color:r.color, dir:dir, seq:seq.slice()});
+      });
     });
   });
   cols.sort(function(a,b){ return (+a.r)-(+b.r) || b.dir-a.dir; });
@@ -128,7 +142,7 @@ function drawSpider(k){
       var avg = heads[h].reduce(function(t,ci){ return t+rem[ci][0].i; },0)/heads[h].length;
       var sc = avg*10 - heads[h].length*6 + (okAll?0:40); if (sc<bs){ bs=sc; best=h; } });
     var cs = heads[best], disp = rem[cs[0]][0].s;
-    rows.push({n:disp.n, m:disp.m, cols:cs.slice(), main:cs.some(function(ci){ return mainOf(rem[ci][0].s); })}); cs.forEach(function(ci){ rem[ci].shift(); });
+    rows.push({n:disp.n, m:disp.m, cols:cs.slice(), main:cs.some(function(ci){ return mainOf(rem[ci][0].s); }), pri:Math.min.apply(null, cs.map(function(ci){ return pri(rem[ci][0].s); }))}); cs.forEach(function(ci){ rem[ci].shift(); });
   }
   // 每條線最後一站＝終點
   cols.forEach(function(c,ci){ var lastName = norm(c.seq[c.seq.length-1].n); for (var q=rows.length-1;q>=0;q--){ if (norm(rows[q].n)===lastName && rows[q].cols.indexOf(ci)>-1){ (rows[q].ends=rows[q].ends||[]).push(ci); break; } } });
@@ -138,9 +152,9 @@ function drawSpider(k){
   // 分岔之後：每條線先列接下來 3 站（密集），再往後只列主要站與終點
   var cnt = cols.map(function(){ return 0; }), far = [];
   rows.forEach(function(r,q){ if (q<=denseEnd) return; var near = false; r.cols.forEach(function(ci){ cnt[ci]++; if (cnt[ci]<=3) near = true; }); if (near || r.main || r.ends){ r.near = near; far.push(r); } });
-  if (far.length>10){ var fixed = far.filter(function(r){ return r.near || r.ends; }); var extra = far.filter(function(r){ return !(r.near || r.ends); }).slice(0, Math.max(0, 10-fixed.length)); far = far.filter(function(r){ return r.near || r.ends || extra.indexOf(r)>-1; }); }
+  if (far.length>10){ var fixed = far.filter(function(r){ return r.near || r.ends; }); var extra = far.filter(function(r){ return !(r.near || r.ends); }).sort(function(x,y){ return x.pri-y.pri || rows.indexOf(x)-rows.indexOf(y); }).slice(0, Math.max(0, 10-fixed.length)); far = far.filter(function(r){ return r.near || r.ends || extra.indexOf(r)>-1; }); }
   var tight = dense;
-  var gapT = 30, gapW = 130, rh = 46, cx0 = 300, center = cx0 + gapT*(nC-1)/2;
+  var gapT = 30, gapW = 170, rh = 46, cx0 = 300, center = cx0 + gapT*(nC-1)/2;
   var xt = cols.map(function(c,i){ return cx0 + gapT*i; }), xw = cols.map(function(c,i){ return center + (i-(nC-1)/2)*gapW; });
   var svgW = Math.max(640, 300 + gapW*nC + 200);
   var yBase = 700, yT = function(q){ return yBase - 40 - q*rh; };
@@ -152,7 +166,7 @@ function drawSpider(k){
   cols.forEach(function(c,i){
     var d = 'M'+xt[i]+','+yBase+' L'+xt[i]+','+yDivB+' C'+xt[i]+','+(yDivB-35)+' '+xw[i]+','+(yDivB-35)+' '+xw[i]+','+yDivT+' L'+xw[i]+','+farTop[i];
     svg += '<path d="'+d+'" fill="none" stroke="'+c.color+'" stroke-width="8" stroke-linecap="round"/>';
-    svg += '<rect x="'+(xw[i]-30)+'" y="'+(farTop[i]-42)+'" width="60" height="34" rx="3" fill="#fff" stroke="'+c.color+'" stroke-width="3"/><text x="'+xw[i]+'" y="'+(farTop[i]-18)+'" font-size="19" font-weight="700" text-anchor="middle" style="fill:#16292c">'+c.r+'</text>';
+    svg += '<rect x="'+(xw[i]-30)+'" y="'+(farTop[i]-42)+'" width="60" height="34" rx="3" fill="#fff" stroke="'+c.color+'" stroke-width="3"/><text x="'+xw[i]+'" y="'+(farTop[i]-18)+'" font-size="19" font-weight="700" text-anchor="middle" style="fill:#16292c">'+c.r+'</text>'+(c.kind?'<text x="'+xw[i]+'" y="'+(farTop[i]+14)+'" font-size="11" text-anchor="middle" style="fill:#5b6b6e">'+(c.kind==='loop'?'繞圈':c.kind==='in'?'回程':'去程')+'</text>':'');
   });
   var half = (nC-1)/2, xl = xt[0]-30, xr = xt[nC-1]+30;
   tight.forEach(function(row,q){
@@ -169,7 +183,7 @@ function drawSpider(k){
   svg += '<rect x="'+bl+'" y="'+yBase+'" width="'+bw+'" height="46" rx="10" fill="#15607F" stroke="#0b2f3f" stroke-width="2"/><text x="'+(bl+bw/2)+'" y="'+(yBase+30)+'" font-size="20" text-anchor="middle" style="fill:#fff">'+esc(norm(k))+'</text>';
   svg += '</g></svg>';
   var sub = k.slice(norm(k).length);
-  var ctl = '<div style="margin:6px 0 10px;font-size:13px;color:#5b6b6e">選擇方向：'+[["back","方向一：圖上往前（由圖上後面的站開來）"],["fwd","方向二：圖上往後（由圖上前面的站開來）"]].map(function(o){ return '<label style="margin-right:12px"><input type="radio" name="spside" value="'+o[0]+'"'+(spSide===o[0]?" checked":"")+'> '+o[1]+'</label>'; }).join("")+'</div>';
+  var ctl = '<div style="margin:6px 0 10px;font-size:13px;color:#5b6b6e">選擇方向：'+[["back","方向一：去程／圖上往前"],["fwd","方向二：回程／圖上往後"]].map(function(o){ return '<label style="margin-right:12px"><input type="radio" name="spside" value="'+o[0]+'"'+(spSide===o[0]?" checked":"")+'> '+o[1]+'</label>'; }).join("")+'</div>';
   $("#spider").innerHTML = '<div class="sp"><h3>'+esc(norm(k))+(sub?' <small style="color:#5b6b6e;font-weight:400">'+esc(sub)+'</small>':'')+'</h3><div class="hint">'+(cols.length?'下方深色方塊是這個站；每條線是一條路線在這個方向進站。到最後一個共站為止的站全部列出，之後各路線的線立刻分岔；分岔後每條線先列 3 站，再往後只列主要站（共站、捷運、分段點）與終點。「圖上往後／往前」是路線圖畫出來的順序，不一定是實際行駛方向；沒有行車時間資料。':'這個站名不在 4 張路線圖裡，或這個方向沒有前一站。')+'</div>'+ctl+'<div class="svgwrap" style="border:0;padding:0">'+svg+'</div></div>';
   Array.prototype.forEach.call(document.querySelectorAll('#spider input[name=spside]'), function(i){ i.onchange=function(){ spSide=i.value; drawSpider(k); }; });
 }

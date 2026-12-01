@@ -320,7 +320,564 @@
      "f": false
     }
    ],
-   "verified": false
+   "verified": false,
+   "visits": [
+    {
+     "n": "華中河濱公園",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "T"
+    },
+    {
+     "n": "果菜市場",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "光仁國小",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "青年路派出所",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "青年路",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "中正新城",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "青年社區",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "青年公園(青年)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "青年公園(國興)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "國興路口一",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "國興路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "中華南海路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "南機場公寓",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "廈安里",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "大埔街(中華路)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "聯合醫院和平院區",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運西門站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "中華路北站",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運北門站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "延平一站(長安)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "圓環(重慶)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "圓環(南京)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "捷運中山站(志仁高中)",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "南京林森路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "南京吉林路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運松江南京站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "長春國小",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "臺北大學(臺北校區)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "長春市場",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "慶城街口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "長庚醫院",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "公教住宅",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "介壽國中",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "聯合二村",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "民生社區活動中心",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "廣合新村",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "三民國小",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "新益里",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "民生國中",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "新東街口",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "民生社區活動中心",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "聯合二村",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "介壽國中",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "公教住宅",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "民生敦化路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "興安華城",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "長春市場",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "臺北大學(臺北校區)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "長春國小",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "松江長春路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "南京吉林路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "南京林森路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運中山站(志仁高中)",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "後車站",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "延平一站(長安)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "聯合醫院中興院區(塔城)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "捷運北門站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "中華路北站",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運西門站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "小南門",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "聯合醫院和平院區",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "大埔街(中華路)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "廈安里",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "南機場公寓",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "中華南海路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "國興路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "古亭國中",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "萬華醫院",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "國興社區",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "青年公園(國興)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "青年公園(青年)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "青年社區",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "中正新城",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "青年路",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "青年路派出所",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "光仁國小",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "果菜市場",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "華中河濱公園",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "T"
+    }
+   ],
+   "topology": "loop",
+   "parts": {
+    "out": 35,
+    "loop": 5,
+    "in": 38
+   },
+   "start": "華中河濱公園",
+   "junction": "民生社區活動中心",
+   "topology_ok": true
   },
   {
    "id": "20",
@@ -643,7 +1200,571 @@
      "f": false
     }
    ],
-   "verified": false
+   "verified": false,
+   "visits": [
+    {
+     "n": "永春高中",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "T"
+    },
+    {
+     "n": "松山商職(松山)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "國業里",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "國稅局宿舍",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運象山站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義松仁路口(松仁)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "松壽路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "市政府(松壽)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "世貿中心(基隆路)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義光復路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義通化街口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運信義安和站(信義)",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義敦化路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義大安路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運大安站(信義)",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "師大附中",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "信義建國路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運大安森林公園站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義新生路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義永康街口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "R"
+    },
+    {
+     "n": "捷運東門站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "信義杭州路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "中正紀念堂",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "捷運台大醫院站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "博物館(襄陽)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "衡陽路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "衡陽路",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "L"
+    },
+    {
+     "n": "捷運西門站",
+     "m": true,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "小南門",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "聯合醫院和平院區",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "大埔街",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "廈安里(中華路)",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "南機場公寓",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "中華南海路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "國興路口",
+     "m": false,
+     "f": false,
+     "k": "out",
+     "t": "D"
+    },
+    {
+     "n": "古亭國中",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "萬華醫院",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年公園(交通教學區)",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年公園(馬場町)",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年社宅",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年路",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "中正新城",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年社區",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年公園(青年)",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "青年公園(國興)",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "國興路口一",
+     "m": false,
+     "f": false,
+     "k": "loop",
+     "t": "L"
+    },
+    {
+     "n": "國興路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "中華南海路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "南機場公寓",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "廈安里(中華路)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "大埔街",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "聯合醫院和平院區",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "小南門",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運西門站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "寶慶路",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "衡陽路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "R"
+    },
+    {
+     "n": "博物館(襄陽)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運台大醫院站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "中正紀念堂",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義杭州路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運東門站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義永康街口(捷運東門站)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "信義新生路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運大安森林公園站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義建國路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運大安站(信義)",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義大安路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義敦化路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運信義安和站(信義)",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義通化街口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義光復路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "世貿中心(基隆路)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "市政府(松壽)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "松壽路口",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "信義松仁路口(松仁)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "捷運象山站",
+     "m": true,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "國稅局宿舍",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "D"
+    },
+    {
+     "n": "松山商職(福德)",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "L"
+    },
+    {
+     "n": "永春高中",
+     "m": false,
+     "f": false,
+     "k": "in",
+     "t": "T"
+    }
+   ],
+   "topology": "loop",
+   "parts": {
+    "out": 35,
+    "loop": 11,
+    "in": 33
+   },
+   "start": "永春高中",
+   "junction": "國興路口",
+   "topology_ok": true
   },
   {
    "id": "212",
